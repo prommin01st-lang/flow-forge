@@ -4,7 +4,11 @@
 พิมพ์โค้ดเอง เลือกเทมเพลต หรือให้ **AI ตัวเล็ก (fine-tune เอง)** ช่วยวาดจาก prompt ภาษาไทย
 เรนเดอร์ด้วย **mermaid.js** โดยตรง — รองรับ flowchart, sequence, class, ER, state, mindmap, pie, gantt
 
-![status](https://img.shields.io/badge/phase-2%20(AI%20model)-e8dcff)
+[![status](https://img.shields.io/badge/phase-2%20(AI%20model)-e8dcff)](https://github.com/prommin01st-lang/flow-forge)
+[![🤗 Model](https://img.shields.io/badge/🤗%20Hugging%20Face-flow--forge--mermaid--th-ffcc4d)](https://huggingface.co/Petanque/flow-forge-mermaid-th)
+[![base](https://img.shields.io/badge/base-Qwen2.5--1.5B--Instruct-b39aea)](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct)
+
+> 🤗 **โมเดล fine-tuned อยู่บน Hugging Face:** [`Petanque/flow-forge-mermaid-th`](https://huggingface.co/Petanque/flow-forge-mermaid-th) — LoRA adapter (Thai prompt → Mermaid, 8 ชนิด) วิธีโหลด/ใช้ดูใน model card
 
 ## ✨ ความสามารถ
 
@@ -60,6 +64,9 @@ src/
 Fine-tune Qwen2.5-1.5B-Instruct (QLoRA 4-bit) แปลง **prompt ภาษาไทย → Mermaid** เสิร์ฟผ่าน HTTP
 (`serve.py` → `:8000/generate`) `defaultProvider` ต่อให้อัตโนมัติแล้ว รายละเอียด + วิธีเทรนอยู่ที่
 [`model/README.md`](model/README.md)
+
+**โมเดลบน Hugging Face:** [`Petanque/flow-forge-mermaid-th`](https://huggingface.co/Petanque/flow-forge-mermaid-th)
+(LoRA adapter — โหลดคู่ base `Qwen/Qwen2.5-1.5B-Instruct`; วิธีใช้ + SYSTEM prompt อยู่ใน [model card](https://huggingface.co/Petanque/flow-forge-mermaid-th) / [`model/MODEL_CARD.md`](model/MODEL_CARD.md))
 
 ## 🧩 เทคโนโลยี
 
