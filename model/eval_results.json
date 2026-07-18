@@ -1,0 +1,310 @@
+{
+  "base": [
+    {
+      "prompt": "ขั้นตอนจองโรงแรมออนไลน์",
+      "pass": false,
+      "type": "-",
+      "detail": "คาดหวังลูกศรแต่เจอ: '[กดปุ' (ใน 'O --> P[กดปุ')",
+      "mermaid": "graph LR\nA[ขั้นตอนจองโรงแรมออนไลน์] --> B[เข้าสู่เว็บไซต์ของโรงแรม]\nB --> C[เลือกสถานที่และวันที่]\nC --> D[กรอกข้อมูลผู้ใช้]\nD --> E[ตรวจสอบและยืนยันการจอง]\nE --> F[ชำระเงินและยืนยันการจอง]\nF --> G[รับการแจ้งเตือนเมื่อการจองสำเร็จ]\nG --> H[เข้าถึงหน้าหลักของโรงแรม]\nH --> I[ตรวจสอบและแก้ไขข้อมูลหากต้องการ]\nI --> J[กดปุ่ม \"ยืนยัน\" เพื่อทำรายการ]\nJ --> K[กดปุ่ม \"ยืนยัน\" เพื่อทำรายการ]\nK --> L[รอการยืนยันจากทางโรงแรม]\nL --> M[รับการยืนยันจากทางโรงแรม]\nM --> N[เข้าถึงหน้าหลักของโรงแรม]\nN --> O[ตรวจสอบและแก้ไขข้อมูลหากต้องการ]\nO --> P[กดปุ",
+      "raw": "```mermaid\ngraph LR\nA[ขั้นตอนจองโรงแรมออนไลน์] --> B[เข้าสู่เว็บไซต์ของโรงแรม]\nB --> C[เลือกสถานที่และวันที่]\nC --> D[กรอกข้อมูลผู้ใช้]\nD --> E[ตรวจสอบและยืนยันการจอง]\nE --> F[ชำระเงินและยืนยันการจอง]\nF --> G[รับการแจ้งเตือนเมื่อการจองสำเร็จ]\nG --> H[เข้าถึงหน้าหลักของโรงแรม]\nH --> I[ตรวจสอบและแก้ไขข้อมูลหากต้องการ]\nI --> J[กดปุ่ม \"ยืนยัน\" เพื่อทำรายการ]\nJ --> K[กดปุ่ม \"ยืนยัน\" เพื่อทำรายการ]\nK --> L[รอการยืนยันจากทางโรงแรม]\nL --> M[รับการยืนยันจากทางโรงแรม]\nM --> N[เข้าถึงหน้าหลักของโรงแรม]\nN --> O[ตรวจสอบและแก้ไขข้อมูลหากต้องการ]\nO --> P[กดปุ"
+    },
+    {
+      "prompt": "ระบบยืม-คืนหนังสือห้องสมุด",
+      "pass": true,
+      "type": "flowchart",
+      "detail": "flowchart: 6 หน่วย",
+      "mermaid": "graph TD\n    A[ระบบยืม-คืนหนังสือ] --> B[ห้องสมุด]\n    B --> C[หนังสือ]\n    C --> D[ยืม]\n    D --> E[คืน]\n    F[ระบบยืม-คืนหนังสือ]",
+      "raw": "```mermaid\ngraph TD\n    A[ระบบยืม-คืนหนังสือ] --> B[ห้องสมุด]\n    B --> C[หนังสือ]\n    C --> D[ยืม]\n    D --> E[คืน]\n    F[ระบบยืม-คืนหนังสือ]\n```\n\n```mermaid\nclassDiagram\n    class ห้องสมุด {\n        - มีหนังสือ: set_books(หนังสือ)\n        - ยืมหนังสือ: borrow(หนังสือ, คน)\n        - คืนหนังสือ: return(หนังสือ, คน)\n    }\n    class หนังสือ {\n        - มีคนยืม: set_borrower(คน)\n        - มีคนคืน: set_returner(คน)\n    }\n    class คน {\n        - มีหนังสือ: set_books(หนังสือ)\n        - มีหนังสือที่ยืม: get_borrowed_books()\n        - มีหนังสือที่คืน: get_returned_books()\n    }\n```"
+    },
+    {
+      "prompt": "วิธีทำไข่เจียว",
+      "pass": false,
+      "type": "-",
+      "detail": "มีอักษรจีน/ต่างภาษาในเป้าหมาย",
+      "mermaid": "sequenceDiagram\n    participant User as 用户\n    participant Cooker as 炊飯機\n    User->Cooker: 希望做一道好吃的炒蛋\n    Cooker-->>User: 您好，请问您需要什么类型的鸡蛋？\n    User->Cooker: 我想要全蛋。\n    Cooker->User: 非常抱歉，我目前没有全蛋。您可以尝试使用半熟蛋吗？\n    User->Cooker: 可以试试看。\n    Cooker->User: 如果您喜欢的话，我们也可以考虑用煮蛋的方式。\n    User->Cooker: 是的，我喜欢煮蛋的味道。\n    Cooker->User: 好的，那我来帮您准备一下。\n    User->Cooker: 谢谢！\n    Cooker->User: 正在为您准备。\n    -- 在锅中加入适量的油和水，将鸡蛋放入锅中煎至金黄色。\n    -- 将鸡蛋取出后，放在盘子上，然后再次倒入锅中，加入适量的盐、胡椒粉等调味料。\n    -- 最后，将鸡蛋切成小块，即可享用。",
+      "raw": "```mermaid\nsequenceDiagram\n    participant User as 用户\n    participant Cooker as 炊飯機\n    User->Cooker: 希望做一道好吃的炒蛋\n    Cooker-->>User: 您好，请问您需要什么类型的鸡蛋？\n    User->Cooker: 我想要全蛋。\n    Cooker->User: 非常抱歉，我目前没有全蛋。您可以尝试使用半熟蛋吗？\n    User->Cooker: 可以试试看。\n    Cooker->User: 如果您喜欢的话，我们也可以考虑用煮蛋的方式。\n    User->Cooker: 是的，我喜欢煮蛋的味道。\n    Cooker->User: 好的，那我来帮您准备一下。\n    User->Cooker: 谢谢！\n    Cooker->User: 正在为您准备。\n    -- 在锅中加入适量的油和水，将鸡蛋放入锅中煎至金黄色。\n    -- 将鸡蛋取出后，放在盘子上，然后再次倒入锅中，加入适量的盐、胡椒粉等调味料。\n    -- 最后，将鸡蛋切成小块，即可享用。\n```"
+    },
+    {
+      "prompt": "ตรวจว่าเลขที่กรอกเป็นเลขคู่หรือคี่",
+      "pass": true,
+      "type": "class",
+      "detail": "class: 9 หน่วย",
+      "mermaid": "classDiagram\n    class CheckEvenOdd {\n        method isEvenOrOdd(number: number): boolean {\n            if (number % 2 === 0) {\n                return true;\n            } else {\n                return false;\n            }\n        }\n    }",
+      "raw": "```mermaid\nclassDiagram\n    class CheckEvenOdd {\n        method isEvenOrOdd(number: number): boolean {\n            if (number % 2 === 0) {\n                return true;\n            } else {\n                return false;\n            }\n        }\n    }\n```\n\n```mermaid\nsequenceDiagram\n    participant User as 用户\n    participant Calculator as 计算器\n    User->Calculator: กรอกเลข\n    Calculator-->>User: คุณกรอกเลขอะไร?\n    Calculator->Calculator: ตรวจสอบเลข\n    Calculator-->>User: เป็นเลขคี่หรือคู่?\n```"
+    },
+    {
+      "prompt": "ขั้นตอนสมัครบัตรเครดิต ถ้ารายได้ไม่ถึงเกณฑ์ให้ปฏิเสธ",
+      "pass": true,
+      "type": "sequence",
+      "detail": "sequence: 11 หน่วย",
+      "mermaid": "sequenceDiagram\n    participant ธนาคาร as B\n    participant ผู้ขอสินเชื่อ as P\n    participant ระบบตรวจสอบ as R\n\n    P->>B: สมัคร\n    B->>R: เช็คว่ารายได้เท่าไหร่\n    R->>P: ยืนยันว่ารายได้ไม่เกินเกณฑ์\n    if R.ยืนยัน == \"ไม่\" then\n        R->>P: ปฏิเสธ\n    else\n        P->>B: ยินดีสมัคร\n    end",
+      "raw": "```mermaid\nsequenceDiagram\n    participant ธนาคาร as B\n    participant ผู้ขอสินเชื่อ as P\n    participant ระบบตรวจสอบ as R\n\n    P->>B: สมัคร\n    B->>R: เช็คว่ารายได้เท่าไหร่\n    R->>P: ยืนยันว่ารายได้ไม่เกินเกณฑ์\n    if R.ยืนยัน == \"ไม่\" then\n        R->>P: ปฏิเสธ\n    else\n        P->>B: ยินดีสมัคร\n    end\n```"
+    },
+    {
+      "prompt": "กระบวนการเคลมประกันรถ",
+      "pass": false,
+      "type": "-",
+      "detail": "มีอักษรจีน/ต่างภาษาในเป้าหมาย",
+      "mermaid": "sequenceDiagram\n    participant 保险公司 as Insurer\n    participant 车主 as Policyholder\n\n    Insurer->>Policyholder: ขอรับการเคลม\n    Policyholder->>Insurer: แจ้งเหตุผลและหลักฐาน\n    Insurer->>Policyholder: ตรวจสอบเอกสาร\n    Policyholder->>Insurer: ยืนยันข้อมูล\n    Insurer->>Policyholder: อนุมัติการเคลม\n    Policyholder->>Insurer: รับเงินค่าเสียหายจาก保险公司",
+      "raw": "```mermaid\nsequenceDiagram\n    participant 保险公司 as Insurer\n    participant 车主 as Policyholder\n\n    Insurer->>Policyholder: ขอรับการเคลม\n    Policyholder->>Insurer: แจ้งเหตุผลและหลักฐาน\n    Insurer->>Policyholder: ตรวจสอบเอกสาร\n    Policyholder->>Insurer: ยืนยันข้อมูล\n    Insurer->>Policyholder: อนุมัติการเคลม\n    Policyholder->>Insurer: รับเงินค่าเสียหายจาก保险公司\n```\n\n```mermaid\nclassDiagram\n    InsuranceCompany --> Claimant: claim\n    Claimant -->> InsuranceCompany: confirmClaim\n    InsuranceCompany -->> Claimant: approveClaim\n    Claimant -->> InsuranceCompany: receiveDamages\n```"
+    },
+    {
+      "prompt": "เลือกขนาดเสื้อ S M หรือ L",
+      "pass": true,
+      "type": "flowchart",
+      "detail": "flowchart: 4 หน่วย",
+      "mermaid": "graph LR\nA(\"เลือกขนาด\")\nB(\"S\")\nC(\"M\")\nD(\"L\")\nA --> B\nA --> C\nA --> D",
+      "raw": "```mermaid\ngraph LR\nA(\"เลือกขนาด\")\nB(\"S\")\nC(\"M\")\nD(\"L\")\nA --> B\nA --> C\nA --> D\n```"
+    },
+    {
+      "prompt": "รดน้ำต้นไม้ทุกเช้าจนกว่าดินจะชุ่ม",
+      "pass": false,
+      "type": "-",
+      "detail": "คาดหวังลูกศรแต่เจอ: ' -- ทุกเช้า --> B(จนกว่า)' (ใน 'A(รดน้ำต้นไม้) -- ทุกเช้า --> B(จนกว่า)')",
+      "mermaid": "graph LR\nA(รดน้ำต้นไม้) -- ทุกเช้า --> B(จนกว่า)\nB -> C(dินจะชุ่ม)",
+      "raw": "```mermaid\ngraph LR\nA(รดน้ำต้นไม้) -- ทุกเช้า --> B(จนกว่า)\nB -> C(dินจะชุ่ม)\n```"
+    },
+    {
+      "prompt": "ขั้นตอนรีเซ็ตรหัสผ่านผ่านอีเมล",
+      "pass": true,
+      "type": "flowchart",
+      "detail": "flowchart: 21 หน่วย",
+      "mermaid": "graph LR\nA[รีเซ็ตรหัสผ่าน] --> B[ผู้ใช้]\nB --> C[เข้าสู่ระบบ]\nC --> D[ตรวจสอบรหัสผ่าน]\nD --> E[ยืนยันรหัสผ่าน]\nE --> F[สำเร็จ]\nF --> G[ไม่สำเร็จ]\nG --> H[กลับไปแก้ไขรหัสผ่าน]\nH --> I[กลับไปเข้าสู่ระบบ]\nI --> J[ยืนยันรหัสผ่าน]\nJ --> K[สำเร็จ]\nK --> L[ไม่สำเร็จ]\nL --> M[กลับไปแก้ไขรหัสผ่าน]\nM --> N[กลับไปเข้าสู่ระบบ]\nN --> O[ยืนยันรหัสผ่าน]\nO --> P[สำเร็จ]\nP --> Q[ไม่สำเร็จ]\nQ --> R[กลับไปรีเซ็ตรหัสผ่าน]\nR --> S[สำเร็จ]\nS --> T[ไม่สำเร็จ]\nT --> U[กลับไปรีเซ็ตรหัสผ่าน]",
+      "raw": "```mermaid\ngraph LR\nA[รีเซ็ตรหัสผ่าน] --> B[ผู้ใช้]\nB --> C[เข้าสู่ระบบ]\nC --> D[ตรวจสอบรหัสผ่าน]\nD --> E[ยืนยันรหัสผ่าน]\nE --> F[สำเร็จ]\nF --> G[ไม่สำเร็จ]\nG --> H[กลับไปแก้ไขรหัสผ่าน]\nH --> I[กลับไปเข้าสู่ระบบ]\nI --> J[ยืนยันรหัสผ่าน]\nJ --> K[สำเร็จ]\nK --> L[ไม่สำเร็จ]\nL --> M[กลับไปแก้ไขรหัสผ่าน]\nM --> N[กลับไปเข้าสู่ระบบ]\nN --> O[ยืนยันรหัสผ่าน]\nO --> P[สำเร็จ]\nP --> Q[ไม่สำเร็จ]\nQ --> R[กลับไปรีเซ็ตรหัสผ่าน]\nR --> S[สำเร็จ]\nS --> T[ไม่สำเร็จ]\nT --> U[กลับไปรีเซ็ตรหัสผ่าน]"
+    },
+    {
+      "prompt": "flow การอนุมัติงบประมาณโครงการ",
+      "pass": true,
+      "type": "flowchart",
+      "detail": "flowchart: 18 หน่วย",
+      "mermaid": "flowchart LR\n    A[การอนุมัติงบประมาณโครงการ]\n    B[ดำเนินการตรวจสอบและประเมินโครงการ]\n    C[ยืนยันและอนุมัติเงินเดือน]\n    D[จัดทำรายงานการตรวจสอบและประเมิน]\n    E[ส่งเอกสารสำรองลงในระบบ]\n    F[ตรวจสอบและยืนยันเงินเดือน]\n    G[จัดทำรายงานการตรวจสอบและประเมิน]\n    H[ส่งเอกสารสำรองลงในระบบ]\n    I[ดำเนินการตรวจสอบและประเมินโครงการ]\n    J[ยืนยันและอนุมัติเงินเดือน]\n    K[จัดทำรายงานการตรวจสอบและประเมิน]\n    L[ส่งเอกสารสำรองลงในระบบ]\n    M[ดำเนินการตรวจสอบและประเมินโครงการ]\n    N[ยืนยันและอนุมัติเงินเดือน]\n    O[จัดทำรายงานการตรวจสอบและประเมิน]\n    P[ส่งเอกสารสำรองลงในระบบ]\n    Q[ดำเนินการตรวจสอบและประเมินโครงการ]\n    R[ยืนยันและอนุมัติเงินเดือน]",
+      "raw": "```mermaid\nflowchart LR\n    A[การอนุมัติงบประมาณโครงการ]\n    B[ดำเนินการตรวจสอบและประเมินโครงการ]\n    C[ยืนยันและอนุมัติเงินเดือน]\n    D[จัดทำรายงานการตรวจสอบและประเมิน]\n    E[ส่งเอกสารสำรองลงในระบบ]\n    F[ตรวจสอบและยืนยันเงินเดือน]\n    G[จัดทำรายงานการตรวจสอบและประเมิน]\n    H[ส่งเอกสารสำรองลงในระบบ]\n    I[ดำเนินการตรวจสอบและประเมินโครงการ]\n    J[ยืนยันและอนุมัติเงินเดือน]\n    K[จัดทำรายงานการตรวจสอบและประเมิน]\n    L[ส่งเอกสารสำรองลงในระบบ]\n    M[ดำเนินการตรวจสอบและประเมินโครงการ]\n    N[ยืนยันและอนุมัติเงินเดือน]\n    O[จัดทำรายงานการตรวจสอบและประเมิน]\n    P[ส่งเอกสารสำรองลงในระบบ]\n    Q[ดำเนินการตรวจสอบและประเมินโครงการ]\n    R[ยืนยันและอนุมัติเงินเดือน]"
+    },
+    {
+      "prompt": "ทำงานบ้านหลายอย่างพร้อมกันแล้วพัก",
+      "pass": true,
+      "type": "sequence",
+      "detail": "sequence: 14 หน่วย",
+      "mermaid": "sequenceDiagram\n    participant จุฬาลงกรณ์มหาวิทยาลัย as จุฬา\n    participant นิตยสาร as นิตยสาร\n    participant บ้าน as บ้าน\n\n    จุฬา->>นิตยสาร: ขออนุญาตเข้าบ้าน\n    nิตยสาร->>บ้าน: ยินดีครับ\n\n    [บ้าน: เปิดประตู]\n    \n    จุฬา->>นิตยสาร: ขออนุญาตเข้าห้องนอน\n    nิตยสาร->>บ้าน: ยินดีครับ\n    \n    [บ้าน: เปิดหน้าต่าง]\n\n    จุฬา->>นิตยสาร: ขออนุญาตเข้าห้องน้ำ\n    nิตยสาร->>บ้าน: ยินดีครับ\n    \n    [บ้าน: เปิดฝ้าเพลา]\n\n    จุฬา->>นิตยสาร: ขออนุญาตเข้าห้องครัว\n    nิตยสาร->>บ้าน:",
+      "raw": "```mermaid\nsequenceDiagram\n    participant จุฬาลงกรณ์มหาวิทยาลัย as จุฬา\n    participant นิตยสาร as นิตยสาร\n    participant บ้าน as บ้าน\n\n    จุฬา->>นิตยสาร: ขออนุญาตเข้าบ้าน\n    nิตยสาร->>บ้าน: ยินดีครับ\n\n    [บ้าน: เปิดประตู]\n    \n    จุฬา->>นิตยสาร: ขออนุญาตเข้าห้องนอน\n    nิตยสาร->>บ้าน: ยินดีครับ\n    \n    [บ้าน: เปิดหน้าต่าง]\n\n    จุฬา->>นิตยสาร: ขออนุญาตเข้าห้องน้ำ\n    nิตยสาร->>บ้าน: ยินดีครับ\n    \n    [บ้าน: เปิดฝ้าเพลา]\n\n    จุฬา->>นิตยสาร: ขออนุญาตเข้าห้องครัว\n    nิตยสาร->>บ้าน:"
+    },
+    {
+      "prompt": "ขั้นตอนเช็คอินสนามบิน",
+      "pass": false,
+      "type": "-",
+      "detail": "มีอักษรจีน/ต่างภาษาในเป้าหมาย",
+      "mermaid": "sequenceDiagram\n    participant 用户端 as User\n    participant 网络服务 as NetworkService\n    participant 地图服务 as MapService\n\n    User->>网络服务: เช็คอินสนามบิน\n    NetworkService->>地图服务: ตรวจสอบสถานะการเช็คอินสนามบิน\n    mapService-->>User: สถานะการเช็คอินสนามบิน",
+      "raw": "```mermaid\nsequenceDiagram\n    participant 用户端 as User\n    participant 网络服务 as NetworkService\n    participant 地图服务 as MapService\n\n    User->>网络服务: เช็คอินสนามบิน\n    NetworkService->>地图服务: ตรวจสอบสถานะการเช็คอินสนามบิน\n    mapService-->>User: สถานะการเช็คอินสนามบิน\n```"
+    },
+    {
+      "prompt": "วาด sequence diagram การจองตั๋วหนังผ่านแอป",
+      "pass": false,
+      "type": "-",
+      "detail": "มีอักษรจีน/ต่างภาษาในเป้าหมาย",
+      "mermaid": "sequenceDiagram\n    participant 用户端 as User\n    participant 应用程序 as Application\n\n    User->>Application: 用戶請求購買電影票\n    Application->>User: 提供電影票資訊\n    Application->>User: 請求用戶確認\n    User-->>Application: 確認購買\n    Application->>User: 優先購買\n    User-->>Application: 沒有購買\n    Application->>User: 提供優先購買的票數\n    User-->>Application: 確認購買\n    Application->>User: 優先購買成功\n    Application->>User: 優先購買失敗",
+      "raw": "```mermaid\nsequenceDiagram\n    participant 用户端 as User\n    participant 应用程序 as Application\n\n    User->>Application: 用戶請求購買電影票\n    Application->>User: 提供電影票資訊\n    Application->>User: 請求用戶確認\n    User-->>Application: 確認購買\n    Application->>User: 優先購買\n    User-->>Application: 沒有購買\n    Application->>User: 提供優先購買的票數\n    User-->>Application: 確認購買\n    Application->>User: 優先購買成功\n    Application->>User: 優先購買失敗\n```"
+    },
+    {
+      "prompt": "ขอ class diagram ของเครื่องใช้ไฟฟ้า ทีวี ตู้เย็น พัดลม",
+      "pass": true,
+      "type": "class",
+      "detail": "class: 32 หน่วย",
+      "mermaid": "classDiagram\n    class TV {\n        +on()\n        -off()\n        +volumeUp()\n        +volumeDown()\n    }\n    class Refrigerator {\n        +openDoor()\n        +closeDoor()\n    }\n    class AirConditioner {\n        +turnOn()\n        +turnOff()\n    }\n    TV \"1\" -- \"0..n\" TVChannel\n    TV \"1\" -- \"TVChannel\"\n    TV \"1\" -- \"TVProgram\"\n    TV \"1\" -- \"TVSetting\"\n    TV \"1\" -- \"TVVolume\"\n    TV \"1\" -- \"TVTime\"\n    TV \"1\" -- \"TVChannelList\"\n    TV \"1\" -- \"TVChannelInfo\"\n    TV \"1\" -- \"TVChannelName\"\n    TV \"1\" -- \"TVChannelType\"\n    TV \"1\" -- \"TVChannelStatus\"\n    TV \"1\" -- \"TVChannelDuration\"\n    TV \"1\" -- \"TVChannelRepeat\"\n    TV \"1\" -- \"TVChannelQuality\"\n    TV \"1\" -- \"TVChannelFormat\"\n    TV \"1\" -- \"TVChannelSource\"\n    TV \"1\" -- \"TVChannelPublisher\"\n    TV \"1\"",
+      "raw": "```mermaid\nclassDiagram\n    class TV {\n        +on()\n        -off()\n        +volumeUp()\n        +volumeDown()\n    }\n    class Refrigerator {\n        +openDoor()\n        +closeDoor()\n    }\n    class AirConditioner {\n        +turnOn()\n        +turnOff()\n    }\n    TV \"1\" -- \"0..n\" TVChannel\n    TV \"1\" -- \"TVChannel\"\n    TV \"1\" -- \"TVProgram\"\n    TV \"1\" -- \"TVSetting\"\n    TV \"1\" -- \"TVVolume\"\n    TV \"1\" -- \"TVTime\"\n    TV \"1\" -- \"TVChannelList\"\n    TV \"1\" -- \"TVChannelInfo\"\n    TV \"1\" -- \"TVChannelName\"\n    TV \"1\" -- \"TVChannelType\"\n    TV \"1\" -- \"TVChannelStatus\"\n    TV \"1\" -- \"TVChannelDuration\"\n    TV \"1\" -- \"TVChannelRepeat\"\n    TV \"1\" -- \"TVChannelQuality\"\n    TV \"1\" -- \"TVChannelFormat\"\n    TV \"1\" -- \"TVChannelSource\"\n    TV \"1\" -- \"TVChannelPublisher\"\n    TV \"1\""
+    },
+    {
+      "prompt": "วาด ER diagram ของระบบร้านเช่าหนังสือ",
+      "pass": false,
+      "type": "-",
+      "detail": "er: ไม่พบโครงสร้างที่คาดหวัง",
+      "mermaid": "erDiagram\ntitle ระบบร้านเช่าหนังสือ\nnode {\n    title สถานะการเช่า\n        - ยินดี\n        - ไม่ยินดี\n}\nnode {\n    title ประเภทหนังสือ\n        - หนังสือเด็ก\n        - หนังสือสำนึก\n        - หนังสือสำนวน\n}\nnode {\n    title ประเภทสมาชิก\n        - สมาชิกใหม่\n        - สมาชิกเก่า\n}\nnode {\n    title ประเภทการเช่า\n        - เช่าระยะยาว\n        - เช่าระยะสั้น\n}\nnode {\n    title ประเภทการชำระเงิน\n        - ชำระเงินสด\n        - ชำระเงินผ่านบัญชีธนาคาร\n}\nnode {\n    title ประเภทการจัดการหนังสือ\n        - จัดการภายในคลัง\n        - จัดการภายนอกคลัง\n}\nnode {\n    title ประเภทการจัดการสมาชิก\n        - จัดการภายในคลัง\n        - จัดการภายนอกคลัง\n}\nnode",
+      "raw": "```mermaid\nerDiagram\ntitle ระบบร้านเช่าหนังสือ\nnode {\n    title สถานะการเช่า\n        - ยินดี\n        - ไม่ยินดี\n}\nnode {\n    title ประเภทหนังสือ\n        - หนังสือเด็ก\n        - หนังสือสำนึก\n        - หนังสือสำนวน\n}\nnode {\n    title ประเภทสมาชิก\n        - สมาชิกใหม่\n        - สมาชิกเก่า\n}\nnode {\n    title ประเภทการเช่า\n        - เช่าระยะยาว\n        - เช่าระยะสั้น\n}\nnode {\n    title ประเภทการชำระเงิน\n        - ชำระเงินสด\n        - ชำระเงินผ่านบัญชีธนาคาร\n}\nnode {\n    title ประเภทการจัดการหนังสือ\n        - จัดการภายในคลัง\n        - จัดการภายนอกคลัง\n}\nnode {\n    title ประเภทการจัดการสมาชิก\n        - จัดการภายในคลัง\n        - จัดการภายนอกคลัง\n}\nnode"
+    },
+    {
+      "prompt": "ขอ state diagram สถานะการอ่านหนังสือ ยังไม่อ่าน กำลังอ่าน อ่านจบ",
+      "pass": true,
+      "type": "state",
+      "detail": "state: 3 หน่วย",
+      "mermaid": "stateDiagram\n    graph TB\n        A[ยังไม่อ่าน] --> B[กำลังอ่าน]\n        B --> C[อ่านจบ]",
+      "raw": "```mermaid\nstateDiagram\n    graph TB\n        A[ยังไม่อ่าน] --> B[กำลังอ่าน]\n        B --> C[อ่านจบ]\n```"
+    },
+    {
+      "prompt": "วาด mindmap วางแผนออกกำลังกาย",
+      "pass": false,
+      "type": "-",
+      "detail": "ไม่รู้จักชนิดไดอะแกรมจาก header: 'graph M'",
+      "mermaid": "graph M\n    A[แผนการออกกำลังกาย]\n    B[วันที่ 1]\n    C[วันที่ 2]\n    D[วันที่ 3]\n    E[วันที่ 4]\n    F[วันที่ 5]\n    G[วันที่ 6]\n    H[วันที่ 7]\n    \n    A --> B\n    A --> C\n    A --> D\n    A --> E\n    A --> F\n    A --> G",
+      "raw": "```mermaid\ngraph M\n    A[แผนการออกกำลังกาย]\n    B[วันที่ 1]\n    C[วันที่ 2]\n    D[วันที่ 3]\n    E[วันที่ 4]\n    F[วันที่ 5]\n    G[วันที่ 6]\n    H[วันที่ 7]\n    \n    A --> B\n    A --> C\n    A --> D\n    A --> E\n    A --> F\n    A --> G\n```"
+    },
+    {
+      "prompt": "ขอ pie chart สัดส่วนการใช้พลังงานในบ้าน",
+      "pass": false,
+      "type": "-",
+      "detail": "ไม่รู้จักชนิดไดอะแกรมจาก header: 'pieChart'",
+      "mermaid": "pieChart\n    title การใช้พลังงานในบ้าน\n    ไฟฟ้า: 60%\n    อุปกรณ์ภายในบ้าน: 30%\n    อุปกรณ์ภายนอก: 10%",
+      "raw": "```mermaid\npieChart\n    title การใช้พลังงานในบ้าน\n    ไฟฟ้า: 60%\n    อุปกรณ์ภายในบ้าน: 30%\n    อุปกรณ์ภายนอก: 10%\n```"
+    },
+    {
+      "prompt": "วาด gantt chart แผนสร้างบ้าน",
+      "pass": false,
+      "type": "-",
+      "detail": "gantt: ไม่พบโครงสร้างที่คาดหวัง",
+      "mermaid": "gantt\n    title \"แผนสร้างบ้าน\"\n    A[01-05] : ออกแบบและวางแผนโครงการ\n    B[06-10] : ซ่อมแซมและปรับแต่งบ้าน\n    C[11-15] : สร้างโครงสร้างบ้าน\n    D[16-20] : ตกแต่งภายในและภายนอกบ้าน\n    E[21-25] : ทดสอบและปฎิบัติการบ้าน\n    F[26-30] : ปิดท้ายโครงการ",
+      "raw": "```mermaid\ngantt\n    title \"แผนสร้างบ้าน\"\n    A[01-05] : ออกแบบและวางแผนโครงการ\n    B[06-10] : ซ่อมแซมและปรับแต่งบ้าน\n    C[11-15] : สร้างโครงสร้างบ้าน\n    D[16-20] : ตกแต่งภายในและภายนอกบ้าน\n    E[21-25] : ทดสอบและปฎิบัติการบ้าน\n    F[26-30] : ปิดท้ายโครงการ\n```"
+    }
+  ],
+  "fine-tuned": [
+    {
+      "prompt": "ขั้นตอนจองโรงแรมออนไลน์",
+      "pass": true,
+      "type": "flowchart",
+      "detail": "flowchart: 5 หน่วย",
+      "mermaid": "flowchart TD\n    A((\"เริ่ม\")) --> B(\"เลือกรoom\")\n    B --> C(\"ชำระเงิน\")\n    C --> D(\"รับบัตรเข้างาน\")\n    D --> E((\"จบ\"))",
+      "raw": "flowchart TD\n    A((\"เริ่ม\")) --> B(\"เลือกรoom\")\n    B --> C(\"ชำระเงิน\")\n    C --> D(\"รับบัตรเข้างาน\")\n    D --> E((\"จบ\"))"
+    },
+    {
+      "prompt": "ระบบยืม-คืนหนังสือห้องสมุด",
+      "pass": true,
+      "type": "flowchart",
+      "detail": "flowchart: 6 หน่วย",
+      "mermaid": "flowchart TD\n    A((\"เริ่ม\")) --> B(\"ขอส่งหนังสือ\")\n    B --> C{\"หนังสือถูกต้อง?\"}\n    C -->|ไม่| D(\"ปฏิเสธการส่ง\")\n    C -->|ใช่| E(\"บันทึกวันรับ\")\n    E --> F((\"จบ\"))",
+      "raw": "flowchart TD\n    A((\"เริ่ม\")) --> B(\"ขอส่งหนังสือ\")\n    B --> C{\"หนังสือถูกต้อง?\"}\n    C -->|ไม่| D(\"ปฏิเสธการส่ง\")\n    C -->|ใช่| E(\"บันทึกวันรับ\")\n    E --> F((\"จบ\"))"
+    },
+    {
+      "prompt": "วิธีทำไข่เจียว",
+      "pass": true,
+      "type": "flowchart",
+      "detail": "flowchart: 5 หน่วย",
+      "mermaid": "flowchart TD\n    A((\"เริ่ม\")) --> B(\"ต้มไข่จนสุก\")\n    B --> C(\" cut up vegetables\")\n    C --> D(\"ปรุงรสเปรี้ยวเผ็ด\")\n    D --> E((\"เสิร์ฟ\"))",
+      "raw": "flowchart TD\n    A((\"เริ่ม\")) --> B(\"ต้มไข่จนสุก\")\n    B --> C(\" cut up vegetables\")\n    C --> D(\"ปรุงรสเปรี้ยวเผ็ด\")\n    D --> E((\"เสิร์ฟ\"))"
+    },
+    {
+      "prompt": "ตรวจว่าเลขที่กรอกเป็นเลขคู่หรือคี่",
+      "pass": true,
+      "type": "flowchart",
+      "detail": "flowchart: 4 หน่วย",
+      "mermaid": "flowchart TD\n    A(\"กรอกตัวเลข\") --> B{\"ตัวเลือก?\"}\n    B -->|เป็นคู่| C(\"แสดงผลว่าเป็นคู่\")\n    B -->|เป็นคี่| D(\"แสดงผลว่าเป็นคี่\")",
+      "raw": "flowchart TD\n    A(\"กรอกตัวเลข\") --> B{\"ตัวเลือก?\"}\n    B -->|เป็นคู่| C(\"แสดงผลว่าเป็นคู่\")\n    B -->|เป็นคี่| D(\"แสดงผลว่าเป็นคี่\")"
+    },
+    {
+      "prompt": "ขั้นตอนสมัครบัตรเครดิต ถ้ารายได้ไม่ถึงเกณฑ์ให้ปฏิเสธ",
+      "pass": true,
+      "type": "flowchart",
+      "detail": "flowchart: 7 หน่วย",
+      "mermaid": "flowchart TD\n    A((\"ยื่นขอสินเชื่อ\")) --> B(\"ตรวจเอกสาร\")\n    B --> C{\"เอกสารครบ?\"}\n    C -->|ไม่ครบ| B\n    C -->|ครบ| D(\"ประเมินคะแนน credit\")\n    D --> E{\"คะแนน >= 60%\"}\n    E -->|ใช่| F(\"อนุมัติ\")\n    E -->|ไม่| G(\"ปฏิเสธ\")",
+      "raw": "flowchart TD\n    A((\"ยื่นขอสินเชื่อ\")) --> B(\"ตรวจเอกสาร\")\n    B --> C{\"เอกสารครบ?\"}\n    C -->|ไม่ครบ| B\n    C -->|ครบ| D(\"ประเมินคะแนน credit\")\n    D --> E{\"คะแนน >= 60%\"}\n    E -->|ใช่| F(\"อนุมัติ\")\n    E -->|ไม่| G(\"ปฏิเสธ\")"
+    },
+    {
+      "prompt": "กระบวนการเคลมประกันรถ",
+      "pass": true,
+      "type": "flowchart",
+      "detail": "flowchart: 5 หน่วย",
+      "mermaid": "flowchart TD\n    A((\"ผู้ insured ยื่น claim\")) --> B(\"ตรวจเอกสาร\")\n    B --> C{\"เอกสารครบ?\"}\n    C -->|ไม่ครบ| B\n    C -->|ครบ| D(\"อนุมัติเบี้ยนาที\")\n    D --> E((\"ชำระเงิน\"))",
+      "raw": "flowchart TD\n    A((\"ผู้ insured ยื่น claim\")) --> B(\"ตรวจเอกสาร\")\n    B --> C{\"เอกสารครบ?\"}\n    C -->|ไม่ครบ| B\n    C -->|ครบ| D(\"อนุมัติเบี้ยนาที\")\n    D --> E((\"ชำระเงิน\"))"
+    },
+    {
+      "prompt": "เลือกขนาดเสื้อ S M หรือ L",
+      "pass": true,
+      "type": "flowchart",
+      "detail": "flowchart: 5 หน่วย",
+      "mermaid": "flowchart TD\n    A(\"เลือกขนาด\") --> B{\"ไซซูว์?\"}\n    B -->|เล็ก| C(\"ส่งสำรอง\")\n    B -->|กลาง| D(\"กลาง getSize\")\n    B -->|ใหญ่| E(\"ส่งร้าน\")",
+      "raw": "flowchart TD\n    A(\"เลือกขนาด\") --> B{\"ไซซูว์?\"}\n    B -->|เล็ก| C(\"ส่งสำรอง\")\n    B -->|กลาง| D(\"กลาง getSize\")\n    B -->|ใหญ่| E(\"ส่งร้าน\")"
+    },
+    {
+      "prompt": "รดน้ำต้นไม้ทุกเช้าจนกว่าดินจะชุ่ม",
+      "pass": true,
+      "type": "flowchart",
+      "detail": "flowchart: 4 หน่วย",
+      "mermaid": "flowchart TD\n    A((\"เริ่ม\")) --> B(\"รดน้ำทีละต้น\")\n    B --> C{\"ดินชุ่มพอ?\"}\n    C -->|ยัง| B\n    C -->|ชุ่มแล้ว| D((\"เสร็จ\"))",
+      "raw": "flowchart TD\n    A((\"เริ่ม\")) --> B(\"รดน้ำทีละต้น\")\n    B --> C{\"ดินชุ่มพอ?\"}\n    C -->|ยัง| B\n    C -->|ชุ่มแล้ว| D((\"เสร็จ\"))"
+    },
+    {
+      "prompt": "ขั้นตอนรีเซ็ตรหัสผ่านผ่านอีเมล",
+      "pass": true,
+      "type": "flowchart",
+      "detail": "flowchart: 6 หน่วย",
+      "mermaid": "flowchart TD\n    A((\"เริ่ม\")) --> B(\"กรอกวิธีการเข้าสู่ระบบ\")\n    B --> C(\"ยืนยันรหัส OTP\")\n    C --> D(\"เลือกรหัสใหม่\")\n    D --> E(\"เข้าสู่ระบบ\")\n    E --> F((\"เสร็จ\"))",
+      "raw": "flowchart TD\n    A((\"เริ่ม\")) --> B(\"กรอกวิธีการเข้าสู่ระบบ\")\n    B --> C(\"ยืนยันรหัส OTP\")\n    C --> D(\"เลือกรหัสใหม่\")\n    D --> E(\"เข้าสู่ระบบ\")\n    E --> F((\"เสร็จ\"))"
+    },
+    {
+      "prompt": "flow การอนุมัติงบประมาณโครงการ",
+      "pass": true,
+      "type": "flowchart",
+      "detail": "flowchart: 4 หน่วย",
+      "mermaid": "flowchart TD\n    A(\"ขอเบิกเงิน\") --> B{\"ยอดบัญชีพอ?\"}\n    B -->|พอ| C(\"เบิกเงิน\")\n    B -->|ไม่พอ| D(\"ยืนยันเหตุผล\")",
+      "raw": "flowchart TD\n    A(\"ขอเบิกเงิน\") --> B{\"ยอดบัญชีพอ?\"}\n    B -->|พอ| C(\"เบิกเงิน\")\n    B -->|ไม่พอ| D(\"ยืนยันเหตุผล\")"
+    },
+    {
+      "prompt": "ทำงานบ้านหลายอย่างพร้อมกันแล้วพัก",
+      "pass": true,
+      "type": "flowchart",
+      "detail": "flowchart: 5 หน่วย",
+      "mermaid": "flowchart TD\n    A((\"เริ่ม\")) --> B(\"ทำโปรเจกต์หนึ่ง\")\n    A --> C(\"ทำโปรเจกต์อื่น\")\n    B --> D(\"checked in\")\n    C --> D\n    D --> E((\"จบ\"))",
+      "raw": "flowchart TD\n    A((\"เริ่ม\")) --> B(\"ทำโปรเจกต์หนึ่ง\")\n    A --> C(\"ทำโปรเจกต์อื่น\")\n    B --> D(\"checked in\")\n    C --> D\n    D --> E((\"จบ\"))"
+    },
+    {
+      "prompt": "ขั้นตอนเช็คอินสนามบิน",
+      "pass": true,
+      "type": "flowchart",
+      "detail": "flowchart: 7 หน่วย",
+      "mermaid": "flowchart TD\n    A((\"แขกมาถึง\")) --> B(\"แจ้งชื่อการจอง\")\n    B --> C{\"มีการจองไหม?\"}\n    C -->|ไม่มี| D(\"เสนอห้องว่าง\")\n    C -->|มี| E(\"ยืนยันข้อมูล\")\n    D --> F(\"ชำระเงินและวางมัดจำ\")\n    E --> F\n    F --> G((\"รับกุญแจเข้าห้อง\"))",
+      "raw": "flowchart TD\n    A((\"แขกมาถึง\")) --> B(\"แจ้งชื่อการจอง\")\n    B --> C{\"มีการจองไหม?\"}\n    C -->|ไม่มี| D(\"เสนอห้องว่าง\")\n    C -->|มี| E(\"ยืนยันข้อมูล\")\n    D --> F(\"ชำระเงินและวางมัดจำ\")\n    E --> F\n    F --> G((\"รับกุญแจเข้าห้อง\"))"
+    },
+    {
+      "prompt": "วาด sequence diagram การจองตั๋วหนังผ่านแอป",
+      "pass": false,
+      "type": "-",
+      "detail": "มีอักษรจีน/ต่างภาษาในเป้าหมาย",
+      "mermaid": "sequenceDiagram\n    participant P as ผู้ชม\n    participant A as แอป\n    participant R as ร้านหนัง\n    P->>A: เลือกหนังและเวลา\n    A->>R: ขอตั๋ว\n    R-->>A: ยืนยันการจอง\n    A-->>P: ส่งตั๋ว回家",
+      "raw": "sequenceDiagram\n    participant P as ผู้ชม\n    participant A as แอป\n    participant R as ร้านหนัง\n    P->>A: เลือกหนังและเวลา\n    A->>R: ขอตั๋ว\n    R-->>A: ยืนยันการจอง\n    A-->>P: ส่งตั๋ว回家"
+    },
+    {
+      "prompt": "ขอ class diagram ของเครื่องใช้ไฟฟ้า ทีวี ตู้เย็น พัดลม",
+      "pass": true,
+      "type": "class",
+      "detail": "class: 7 หน่วย",
+      "mermaid": "classDiagram\n    class Machine[\"เครื่องใช้\"] {\n      +ช่องเช่าไฟ\n      +ช่วงอากาศ\n    }\n    TV(\"ทีวี\") <<<<>> Machine\n    Refrigerator(\"ตู้เย็น\") <<<<>> Machine\n    Fan(\"พัดลม\") <<<<>> Machine",
+      "raw": "classDiagram\n    class Machine[\"เครื่องใช้\"] {\n      +ช่องเช่าไฟ\n      +ช่วงอากาศ\n    }\n    TV(\"ทีวี\") <<<<>> Machine\n    Refrigerator(\"ตู้เย็น\") <<<<>> Machine\n    Fan(\"พัดลม\") <<<<>> Machine"
+    },
+    {
+      "prompt": "วาด ER diagram ของระบบร้านเช่าหนังสือ",
+      "pass": true,
+      "type": "er",
+      "detail": "er: 2 หน่วย",
+      "mermaid": "erDiagram\n    ผู้เขียน ||--o{ หนัง : เช่า\n    สำรองงาน ||--o{ หนัง : ก็อปิ้ง",
+      "raw": "erDiagram\n    ผู้เขียน ||--o{ หนัง : เช่า\n    สำรองงาน ||--o{ หนัง : ก็อปิ้ง"
+    },
+    {
+      "prompt": "ขอ state diagram สถานะการอ่านหนังสือ ยังไม่อ่าน กำลังอ่าน อ่านจบ",
+      "pass": true,
+      "type": "state",
+      "detail": "state: 4 หน่วย",
+      "mermaid": "stateDiagram-v2\n    [*] --> ยังไม่เริ่ม\n    ยังไม่เริ่ม --> กำลังอ่าน: เปิดหนังสือ\n    กำลังอ่าน --> อ่านจบ: ครบตามบท\n    อ่านจบ --> ยังไม่อ่าน: ถัดไปเล่ม",
+      "raw": "stateDiagram-v2\n    [*] --> ยังไม่เริ่ม\n    ยังไม่เริ่ม --> กำลังอ่าน: เปิดหนังสือ\n    กำลังอ่าน --> อ่านจบ: ครบตามบท\n    อ่านจบ --> ยังไม่อ่าน: ถัดไปเล่ม"
+    },
+    {
+      "prompt": "วาด mindmap วางแผนออกกำลังกาย",
+      "pass": true,
+      "type": "mindmap",
+      "detail": "mindmap: 11 หน่วย",
+      "mermaid": "mindmap\n  root((ออกกำลังกาย))\n    วิชา\n      โยคะ\n      วิ่ง\n    ตาราง\n      วัน one\n        ฝึกซ้อม\n        กินอาหาร saludable\n      วันสอง\n        อัดอากาศ\n        พักผ่อน",
+      "raw": "mindmap\n  root((ออกกำลังกาย))\n    วิชา\n      โยคะ\n      วิ่ง\n    ตาราง\n      วัน one\n        ฝึกซ้อม\n        กินอาหาร saludable\n      วันสอง\n        อัดอากาศ\n        พักผ่อน"
+    },
+    {
+      "prompt": "ขอ pie chart สัดส่วนการใช้พลังงานในบ้าน",
+      "pass": true,
+      "type": "pie",
+      "detail": "pie: 6 หน่วย",
+      "mermaid": "pie showData\n    title การแบ่งเวลาในหนึ่งวัน\n    \"ทำงาน\" : 8\n    \"นอน\" : 7\n    \"พักผ่อน\" : 5\n    \"เดินทาง\" : 2\n    \"อื่นๆ\" : 2",
+      "raw": "pie showData\n    title การแบ่งเวลาในหนึ่งวัน\n    \"ทำงาน\" : 8\n    \"นอน\" : 7\n    \"พักผ่อน\" : 5\n    \"เดินทาง\" : 2\n    \"อื่นๆ\" : 2"
+    },
+    {
+      "prompt": "วาด gantt chart แผนสร้างบ้าน",
+      "pass": true,
+      "type": "gantt",
+      "detail": "gantt: 7 หน่วย",
+      "mermaid": "gantt\n    title แผน build house\n    dateFormat YYYY-MM-DD\n    section design\n    ออกแบบ building :a1, 2024-01-01, 14d\n    section construct\n    ฝันราก building :a2, after a1, 6d\n    ตกแต่ง building :a3, after a2, 7d",
+      "raw": "gantt\n    title แผน build house\n    dateFormat YYYY-MM-DD\n    section design\n    ออกแบบ building :a1, 2024-01-01, 14d\n    section construct\n    ฝันราก building :a2, after a1, 6d\n    ตกแต่ง building :a3, after a2, 7d"
+    }
+  ]
+}

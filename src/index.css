@@ -1,0 +1,248 @@
+:root {
+  /* ── Pastel design system (แหล่งสีเดียว mirror กับ theme/palette.ts) ── */
+  --bg: #fbf6fc;
+  --bg-grad: radial-gradient(1200px 700px at 12% -8%, #f3e9ff 0%, transparent 55%),
+    radial-gradient(1000px 620px at 108% 8%, #ffe6f1 0%, transparent 50%),
+    radial-gradient(900px 900px at 50% 120%, #e7f6ff 0%, transparent 55%), #fbf6fc;
+
+  --panel: #ffffffbf;
+  --panel-solid: #fffdff;
+  --card: #ffffff;
+  --border: #eee0f2;
+  --border-soft: #f4ecf8;
+
+  --text: #52455e;
+  --text-soft: #9a8ba6;
+  --text-mute: #b6a9c0;
+
+  --accent: #b39aea;
+  --accent-strong: #9779df;
+  --accent-soft: #f0e9ff;
+  --accent-grad: linear-gradient(135deg, #b79bec 0%, #e59ec9 100%);
+  --accent-grad-strong: linear-gradient(135deg, #9f80e6 0%, #dd83b8 100%);
+
+  --mint: #bfe9d4;
+  --blush: #ffd2e0;
+  --sky: #d6ecff;
+  --butter: #fff1c9;
+
+  --danger: #d76c85;
+  --danger-bg: #fff2f5;
+  --danger-border: #f6cdd6;
+
+  --shadow-sm: 0 2px 8px -3px rgba(150, 120, 180, 0.28);
+  --shadow: 0 12px 34px -14px rgba(150, 120, 180, 0.42);
+  --shadow-lg: 0 24px 60px -22px rgba(140, 105, 175, 0.5);
+  --radius: 18px;
+  --radius-sm: 12px;
+
+  font-family: 'Noto Sans Thai', 'Nunito', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color: var(--text);
+  color-scheme: light;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: var(--bg-grad);
+  background-attachment: fixed;
+}
+
+/* ── ปุ่ม ── */
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: var(--panel-solid);
+  color: var(--text);
+  border-radius: var(--radius-sm);
+  padding: 9px 13px;
+  font-size: 14px;
+  font-weight: 700;
+  transition: transform 0.09s ease, background 0.16s ease, box-shadow 0.18s ease,
+    border-color 0.16s ease, color 0.16s ease;
+}
+button:hover {
+  background: var(--accent-soft);
+  border-color: #e4d5f4;
+}
+button:active {
+  transform: scale(0.96);
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ปุ่มหลัก — gradient */
+button.primary {
+  border: none;
+  color: #fff;
+  background: var(--accent-grad);
+  box-shadow: 0 10px 22px -10px rgba(150, 110, 200, 0.7);
+  letter-spacing: 0.2px;
+}
+button.primary:hover {
+  background: var(--accent-grad-strong);
+  box-shadow: 0 14px 26px -10px rgba(150, 110, 200, 0.8);
+}
+button.primary:disabled {
+  filter: saturate(0.7);
+}
+
+button.active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent-strong);
+}
+button.ghost {
+  background: transparent;
+  border-color: transparent;
+}
+button.ghost:hover {
+  background: var(--accent-soft);
+}
+button.chip {
+  border: 1px solid var(--border);
+  background: var(--card);
+  box-shadow: var(--shadow-sm);
+}
+button.chip:hover {
+  background: #fff;
+  border-color: #e0cef2;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow);
+}
+button.danger {
+  color: #a24259;
+  border-color: var(--danger-border);
+  background: var(--danger-bg);
+}
+button.danger:hover {
+  background: #ffe3ea;
+}
+
+/* ── input ── */
+input,
+textarea,
+select {
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--text);
+  border: 1px solid var(--border);
+  background: #fff;
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  width: 100%;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+textarea {
+  resize: vertical;
+  line-height: 1.55;
+}
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+::placeholder {
+  color: var(--text-mute);
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* ── การ์ด / กระจก ── */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+.glass {
+  background: var(--panel);
+  backdrop-filter: blur(14px) saturate(1.3);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  border: 1px solid #ffffffcc;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+/* ── badge / pill ── */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1.7;
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--text-soft);
+}
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+/* ── สปินเนอร์ ── */
+.spinner {
+  width: 15px;
+  height: 15px;
+  border-radius: 999px;
+  border: 2px solid #ffffff88;
+  border-top-color: #fff;
+  animation: spin 0.7s linear infinite;
+  display: inline-block;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── สกรอลล์บาร์ ── */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: #e6d9ee;
+  border: 2px solid transparent;
+  background-clip: content-box;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #d8c6e6;
+  background-clip: content-box;
+}
